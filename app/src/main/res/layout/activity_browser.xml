@@ -1,0 +1,300 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#F2F5F9">
+
+    <!-- CABECERA AZUL -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="80dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:background="#1447CC"
+        android:paddingStart="8dp"
+        android:paddingEnd="8dp"
+        android:elevation="10dp">
+
+        <!-- Botón Volver -->
+        <ImageButton
+            android:id="@+id/btn_back"
+            android:layout_width="60dp"
+            android:layout_height="60dp"
+            android:src="@drawable/ic_arrow_back"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:tint="#FFFFFF"
+            android:contentDescription="Volver"
+            android:visibility="gone"/>
+
+        <!-- Título + usuario -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:layout_marginStart="12dp">
+
+            <TextView
+                android:id="@+id/tv_current_folder"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Mis archivos"
+                android:textSize="26sp"
+                android:textStyle="bold"
+                android:textColor="#FFFFFF"
+                android:maxLines="1"
+                android:ellipsize="end"/>
+
+            <TextView
+                android:id="@+id/tv_user_name"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="14sp"
+                android:textColor="#BBFFFFFF"
+                android:layout_marginTop="2dp"/>
+        </LinearLayout>
+
+        <!-- Cerrar sesión -->
+        <ImageButton
+            android:id="@+id/btn_sign_out"
+            android:layout_width="56dp"
+            android:layout_height="56dp"
+            android:src="@drawable/ic_logout"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:tint="#FFFFFF"
+            android:contentDescription="Cerrar sesión"/>
+    </LinearLayout>
+
+    <!-- CONTENIDO CENTRAL — ocupa todo el espacio disponible -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <!-- BARRA PROGRESO SUBIDA -->
+        <LinearLayout
+            android:id="@+id/layout_upload_progress"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="#EEF4FF"
+            android:paddingHorizontal="18dp"
+            android:paddingVertical="14dp"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="⬆️  Subiendo, espere…"
+                    android:textSize="18sp"
+                    android:textColor="#1447CC"/>
+
+                <TextView
+                    android:id="@+id/tv_upload_pct"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textSize="18sp"
+                    android:textStyle="bold"
+                    android:textColor="#1447CC"
+                    android:visibility="gone"/>
+            </LinearLayout>
+
+            <com.google.android.material.progressindicator.LinearProgressIndicator
+                android:id="@+id/upload_bar"
+                android:layout_width="match_parent"
+                android:layout_height="12dp"
+                android:layout_marginTop="12dp"
+                android:visibility="gone"
+                app:indicatorColor="#1447CC"
+                app:trackColor="#C8D8F0"
+                app:trackCornerRadius="6dp"/>
+        </LinearLayout>
+
+        <!-- LISTA DE ARCHIVOS -->
+        <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+            android:id="@+id/swipe_refresh"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rv_files"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:clipToPadding="false"
+                    android:paddingTop="8dp"
+                    android:paddingBottom="16dp"/>
+
+                <!-- Estado vacío -->
+                <LinearLayout
+                    android:id="@+id/tv_empty"
+                    android:layout_width="300dp"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:orientation="vertical"
+                    android:gravity="center"
+                    android:visibility="gone">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="📂"
+                        android:textSize="90sp"/>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Carpeta vacía"
+                        android:textSize="26sp"
+                        android:textStyle="bold"
+                        android:textColor="#3D4A5C"
+                        android:gravity="center"
+                        android:layout_marginTop="20dp"/>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Pulse 📷 para añadir una foto"
+                        android:textSize="18sp"
+                        android:textColor="#7A8899"
+                        android:gravity="center"
+                        android:layout_marginTop="12dp"/>
+                </LinearLayout>
+
+            </FrameLayout>
+        </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+
+    </LinearLayout>
+
+    <!-- BARRA DE BOTONES FIJA ABAJO — PARTE DEL LinearLayout principal -->
+    <!-- Al estar aquí NO bloquea los toques de la lista -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="#FFFFFF"
+        android:elevation="8dp">
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="2dp"
+            android:background="#DDE3EC"/>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:paddingTop="12dp"
+            android:paddingBottom="16dp"
+            android:paddingHorizontal="8dp">
+
+            <!-- Nueva carpeta -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:gravity="center">
+
+                <com.google.android.material.floatingactionbutton.FloatingActionButton
+                    android:id="@+id/fab_new_folder"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:src="@drawable/ic_create_new_folder"
+                    android:contentDescription="Nueva carpeta"
+                    app:backgroundTint="#EEF4FF"
+                    app:tint="#1447CC"
+                    app:fabSize="normal"
+                    app:elevation="0dp"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Nueva\ncarpeta"
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    android:textColor="#1447CC"
+                    android:gravity="center"
+                    android:layout_marginTop="7dp"/>
+            </LinearLayout>
+
+            <!-- CÁMARA — botón central grande azul -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1.5"
+                android:orientation="vertical"
+                android:gravity="center">
+
+                <com.google.android.material.floatingactionbutton.FloatingActionButton
+                    android:id="@+id/fab_camera"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:src="@drawable/ic_camera"
+                    android:contentDescription="Hacer foto"
+                    app:backgroundTint="#1447CC"
+                    app:tint="#FFFFFF"
+                    app:fabSize="auto"
+                    app:maxImageSize="38dp"
+                    app:elevation="4dp"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="📷 HACER FOTO"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:textColor="#1447CC"
+                    android:gravity="center"
+                    android:layout_marginTop="7dp"/>
+            </LinearLayout>
+
+            <!-- Subir archivo -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:gravity="center">
+
+                <com.google.android.material.floatingactionbutton.FloatingActionButton
+                    android:id="@+id/fab_upload"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:src="@drawable/ic_upload"
+                    android:contentDescription="Subir archivo"
+                    app:backgroundTint="#EEF4FF"
+                    app:tint="#1447CC"
+                    app:fabSize="normal"
+                    app:elevation="0dp"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Subir\narchivo"
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    android:textColor="#1447CC"
+                    android:gravity="center"
+                    android:layout_marginTop="7dp"/>
+            </LinearLayout>
+
+        </LinearLayout>
+    </LinearLayout>
+
+</LinearLayout>

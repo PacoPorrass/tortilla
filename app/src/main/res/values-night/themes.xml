@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.VaultDrive" parent="Theme.MaterialComponents.Light.NoActionBar">
+        <item name="colorPrimary">#1447CC</item>
+        <item name="colorPrimaryVariant">#0F3499</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorSecondary">#1447CC</item>
+        <item name="colorSurface">#FFFFFF</item>
+        <item name="colorOnSurface">#0D1117</item>
+        <item name="android:windowBackground">#F0F4F8</item>
+        <item name="android:statusBarColor">#1447CC</item>
+        <item name="android:navigationBarColor">#FFFFFF</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:forceDarkAllowed">false</item>
+        <item name="materialAlertDialogTheme">@style/VaultDialog</item>
+    </style>
+    <style name="VaultDialog" parent="ThemeOverlay.MaterialComponents.MaterialAlertDialog">
+        <item name="colorPrimary">#1447CC</item>
+        <item name="colorOnSurface">#0D1117</item>
+        <item name="android:colorBackground">#FFFFFF</item>
+    </style>
+</resources>

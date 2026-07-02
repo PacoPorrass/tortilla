@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FFFFFF"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center_horizontal"
+        android:padding="32dp"
+        android:paddingTop="60dp"
+        android:paddingBottom="40dp">
+
+        <!-- Logo grande en círculo azul -->
+        <FrameLayout
+            android:layout_width="150dp"
+            android:layout_height="150dp">
+            <View
+                android:layout_width="150dp"
+                android:layout_height="150dp"
+                android:background="@drawable/bg_circle_blue"/>
+            <ImageView
+                android:layout_width="96dp"
+                android:layout_height="96dp"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_vault_logo"
+                android:contentDescription="Logo VaultDrive"/>
+        </FrameLayout>
+
+        <!-- Nombre app -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="VaultDrive"
+            android:textSize="44sp"
+            android:textStyle="bold"
+            android:textColor="#0D1117"
+            android:layout_marginTop="28dp"/>
+
+        <!-- Subtítulo -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Sus documentos de empresa"
+            android:textSize="20sp"
+            android:textColor="#3D4A5C"
+            android:gravity="center"
+            android:layout_marginTop="10dp"/>
+
+        <!-- Divisor azul -->
+        <View
+            android:layout_width="70dp"
+            android:layout_height="5dp"
+            android:background="#1447CC"
+            android:layout_marginTop="28dp"
+            android:layout_marginBottom="44dp"/>
+
+        <!-- Caja instrucción clara -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:background="#EEF4FF"
+            android:padding="20dp"
+            android:layout_marginBottom="28dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="👋"
+                android:textSize="36sp"
+                android:layout_marginEnd="16dp"/>
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Pulse el botón azul para acceder con su cuenta"
+                android:textSize="19sp"
+                android:textColor="#1447CC"
+                android:textStyle="bold"
+                android:lineSpacingExtra="5dp"/>
+        </LinearLayout>
+
+        <!-- BOTÓN PRINCIPAL ENORME -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_sign_in"
+            android:layout_width="match_parent"
+            android:layout_height="80dp"
+            android:text="ENTRAR"
+            android:textSize="26sp"
+            android:textStyle="bold"
+            android:textColor="#FFFFFF"
+            android:letterSpacing="0.05"
+            app:backgroundTint="#1447CC"
+            app:cornerRadius="24dp"
+            app:icon="@drawable/ic_microsoft"
+            app:iconGravity="textStart"
+            app:iconPadding="20dp"
+            app:iconSize="34dp"/>
+
+        <!-- Cargando -->
+        <LinearLayout
+            android:id="@+id/layout_loading"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginTop="28dp"
+            android:visibility="gone">
+
+            <ProgressBar
+                android:id="@+id/progress"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:indeterminateTint="#1447CC"
+                android:layout_marginEnd="16dp"/>
+
+            <TextView
+                android:id="@+id/tv_loading"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Entrando, espere…"
+                android:textSize="20sp"
+                android:textColor="#1447CC"/>
+        </LinearLayout>
+
+        <!-- Error -->
+        <LinearLayout
+            android:id="@+id/layout_error"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:background="#FEE2E2"
+            android:padding="18dp"
+            android:layout_marginTop="20dp"
+            android:visibility="gone">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="⚠️"
+                android:textSize="28sp"
+                android:layout_marginEnd="14dp"/>
+
+            <TextView
+                android:id="@+id/tv_error"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:textSize="17sp"
+                android:textColor="#B91C1C"
+                android:lineSpacingExtra="4dp"/>
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Urban Construcción · Uso interno"
+            android:textSize="14sp"
+            android:textColor="#9CA3AF"
+            android:layout_marginTop="48dp"/>
+
+    </LinearLayout>
+</ScrollView>

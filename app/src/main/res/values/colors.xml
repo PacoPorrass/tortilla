@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Fondo blanco puro, alto contraste -->
+    <color name="bg_dark">#F5F7FA</color>
+    <color name="bg_surface">#FFFFFF</color>
+    <color name="bg_elevated">#EEF2F7</color>
+
+    <!-- Azul muy visible -->
+    <color name="accent_blue">#1447CC</color>
+    <color name="accent_blue_dim">#D6E4FF</color>
+    <color name="accent_blue_dark">#0F3499</color>
+
+    <!-- Textos oscuros, máximo contraste -->
+    <color name="text_primary">#0D1117</color>
+    <color name="text_secondary">#3D4A5C</color>
+    <color name="text_hint">#7A8899</color>
+
+    <!-- Errores -->
+    <color name="error_red">#CC1414</color>
+
+    <!-- Compartidas: morado claro -->
+    <color name="shared_tint">#6B21A8</color>
+    <color name="shared_dim">#F3E8FF</color>
+
+    <!-- Fijadas: naranja cálido -->
+    <color name="pinned_bg">#FFF3E0</color>
+    <color name="pinned_border">#E65100</color>
+    <color name="pinned_tint">#E65100</color>
+
+    <!-- Utilidades -->
+    <color name="white">#FFFFFF</color>
+    <color name="divider">#C8D0DC</color>
+    <color name="green_ok">#166534</color>
+    <color name="green_bg">#DCFCE7</color>
+</resources>
